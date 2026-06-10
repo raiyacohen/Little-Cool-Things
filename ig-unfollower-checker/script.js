@@ -154,7 +154,7 @@ async function run() {
   console.log("👻 Starting IG Unfollower Checker...");
 
   const userID = await getUserID(MY_USERNAME);
-  console.log("✅ Got user ID:", userID);
+  console.log("Got user ID:", userID);
 
   const followers = await fetchList(userID, "followers");
   const following = await fetchList(userID, "following");
