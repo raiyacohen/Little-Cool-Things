@@ -7,10 +7,10 @@ A collection of fun little projects I built :)
 
 ## 📦🩷🩷🩷 Projects!!!!
 
-| Project | What it does | Language |
-|---------|-------------|----------|
-| [👻 IG Unfollower Checker](./ig-unfollower-checker) | See who isn't following you back on Instagram | JavaScript |
-
+| Project | What it does | Link |
+|---------|-------------|------|
+| [👻 IG Unfollower Checker](./ig-unfollower-checker) | See who isn't following you back on Instagram | console script |
+| [🎀 Study Timer](./study-timer) | Cute study timer with to-do list and quotes | [open app](https://raiyacohen.github.io/little-cool-things/study-timer) |
 ---
 
 ## 🚀 More coming soon...
