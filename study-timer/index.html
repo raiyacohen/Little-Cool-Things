@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎀 Study Timer</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #fff0f5;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 32px;
+      color: #c0607a;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #d48fa0;
+      font-size: 15px;
+      margin-top: -12px;
+    }
+
+    .time-inputs {
+      display: flex;
+      gap: 12px;
+    }
+
+    .input-group {
+      flex: 1;
+      background: #fff;
+      border-radius: 16px;
+      padding: 14px;
+      border: 1.5px solid #f5c6d0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .input-group label {
+      font-size: 12px;
+      color: #d48fa0;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .input-group input {
+      border: none;
+      outline: none;
+      font-size: 22px;
+      font-weight: 700;
+      color: #c0607a;
+      width: 100%;
+      background: transparent;
+    }
+
+    .timer-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+      border: 1.5px solid #f5c6d0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .mode-label {
+      font-size: 14px;
+      color: #d48fa0;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .timer-display {
+      font-size: 72px;
+      font-weight: 700;
+      color: #c0607a;
+      letter-spacing: -2px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .buttons button {
+      padding: 10px 22px;
+      border-radius: 50px;
+      border: 1.5px solid #f5c6d0;
+      background: #fff0f5;
+      color: #c0607a;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .buttons button:hover:not(:disabled) {
+      background: #c0607a;
+      color: #fff;
+      border-color: #c0607a;
+    }
+
+    .buttons button:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .quote-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px 24px;
+      border: 1.5px solid #f5c6d0;
+      text-align: center;
+    }
+
+    .quote-card p {
+      color: #c0607a;
+      font-size: 15px;
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    .todo-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px 24px;
+      border: 1.5px solid #f5c6d0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .todo-card h3 {
+      color: #c0607a;
+      font-size: 16px;
+    }
+
+    .todo-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .todo-input-row input {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 50px;
+      border: 1.5px solid #f5c6d0;
+      outline: none;
+      font-size: 14px;
+      color: #c0607a;
+      background: #fff0f5;
+    }
+
+    .todo-input-row input::placeholder {
+      color: #d48fa0;
+    }
+
+    .todo-input-row button {
+      padding: 10px 18px;
+      border-radius: 50px;
+      border: none;
+      background: #c0607a;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .todo-input-row button:hover {
+      opacity: 0.85;
+    }
+
+    #todo-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    #todo-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #fff0f5;
+      border-radius: 12px;
+      font-size: 14px;
+      color: #c0607a;
+    }
+
+    #todo-list li.done {
+      text-decoration: line-through;
+      opacity: 0.5;
+    }
+
+    #todo-list li input[type="checkbox"] {
+      accent-color: #c0607a;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    #todo-list li button {
+      margin-left: auto;
+      background: none;
+      border: none;
+      color: #d48fa0;
+      cursor: pointer;
+      font-size: 16px;
+      line-height: 1;
+      padding: 0;
+    }
+
+    #todo-list li button:hover {
+      color: #c0607a;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <h1>🎀 study timer</h1>
+    <p class="subtitle">you got this bestie 💪</p>
+
+    <div class="time-inputs">
+      <div class="input-group">
+        <label>study time (mins)</label>
+        <input type="number" id="study-input" value="45" min="1" max="120" />
+      </div>
+      <div class="input-group">
+        <label>break time (mins)</label>
+        <input type="number" id="break-input" value="10" min="1" max="60" />
+      </div>
+    </div>
+
+    <div class="timer-card">
+      <p class="mode-label" id="mode-label">study session 📚</p>
+      <h2 class="timer-display" id="timer-display">45:00</h2>
+      <div class="buttons">
+        <button id="start-btn" onclick="startTimer()">▶ start</button>
+        <button id="pause-btn" onclick="pauseTimer()" disabled>⏸ pause</button>
+        <button id="reset-btn" onclick="resetTimer()">↺ reset</button>
+      </div>
+    </div>
+
+    <div class="quote-card">
+      <p id="quote-text">loading your quote... 🌸</p>
+    </div>
+
+    <div class="todo-card">
+      <h3>✅ today's tasks</h3>
+      <div class="todo-input-row">
+        <input type="text" id="todo-input" placeholder="add a task..." />
+        <button onclick="addTask()">+ add</button>
+      </div>
+      <ul id="todo-list"></ul>
+    </div>
+
+  </div>
+
+  <script>
+    // all the cute quotes
+    const quotes = [
+      "small steps every day lead to big results 🌸",
+      "you're doing amazing, keep going 💕",
+      "one task at a time, you've got this 🌷",
+      "proud of you for showing up today 🎀",
+      "rest is part of the process too 🌙",
+      "every minute you study is an investment in yourself ✨",
+      "you're closer than you think 💪",
+      "believe in yourself as much as i believe in you 🩷",
+      "hard work now, dream life later 🌟",
+      "you are literally that girl 💅"
+    ];
+
+    // pick a random quote and show it
+    function showQuote() {
+      const random = Math.floor(Math.random() * quotes.length);
+      document.getElementById("quote-text").textContent = quotes[random];
+    }
+
+    // run showQuote when the page loads
+    showQuote();
+
+    // timer variables
+    let countdown = null;   // holds the interval
+    let isRunning = false;  // is the timer currently running?
+    let isStudying = true;  // are we in study mode or break mode?
+    let secondsLeft = 0;    // how many seconds are left
+
+    // converts seconds into a MM:SS string like "45:00"
+    function formatTime(seconds) {
+      const mins = Math.floor(seconds / 60);
+      const secs = seconds % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    // updates the big timer display on screen
+    function updateDisplay() {
+      document.getElementById("timer-display").textContent = formatTime(secondsLeft);
+    }
+
+    // called when user clicks start
+    function startTimer() {
+      if (isRunning) return;
+
+      // if timer is at 0 (fresh start) grab the user's input
+      if (secondsLeft === 0) {
+        const studyMins = parseInt(document.getElementById("study-input").value) || 45;
+        secondsLeft = studyMins * 60;
+        isStudying = true;
+        document.getElementById("mode-label").textContent = "study session 📚";
+      }
+
+      isRunning = true;
+
+      // grey out start, enable pause
+      document.getElementById("start-btn").disabled = true;
+      document.getElementById("pause-btn").disabled = false;
+
+      // lock the inputs while timer is running
+      document.getElementById("study-input").disabled = true;
+      document.getElementById("break-input").disabled = true;
+
+      // show a new quote each session
+      showQuote();
+
+      // tick every second
+      countdown = setInterval(() => {
+        secondsLeft--;
+        updateDisplay();
+
+        // when timer hits zero
+        if (secondsLeft <= 0) {
+          clearInterval(countdown);
+          isRunning = false;
+
+          if (isStudying) {
+            // switch to break mode
+            const breakMins = parseInt(document.getElementById("break-input").value) || 10;
+            secondsLeft = breakMins * 60;
+            isStudying = false;
+            document.getElementById("mode-label").textContent = "break time 🌸";
+            alert("⏰ study session done! time for a break 🌸");
+            startTimer();
+          } else {
+            // break is over, reset everything
+            document.getElementById("mode-label").textContent = "study session 📚";
+            document.getElementById("start-btn").disabled = false;
+            document.getElementById("pause-btn").disabled = true;
+            document.getElementById("study-input").disabled = false;
+            document.getElementById("break-input").disabled = false;
+            secondsLeft = 0;
+            isStudying = true;
+            const studyMins = parseInt(document.getElementById("study-input").value) || 45;
+            updateDisplay();
+            document.getElementById("timer-display").textContent =
+              formatTime(studyMins * 60);
+            alert("🎉 break over! ready for another session?");
+            showQuote();
+          }
+        }
+      }, 1000);
+    }
+
+    // called when user clicks pause
+    function pauseTimer() {
+      clearInterval(countdown);
+      isRunning = false;
+      document.getElementById("start-btn").disabled = false;
+      document.getElementById("pause-btn").disabled = true;
+    }
+
+    // called when user clicks reset
+    function resetTimer() {
+      clearInterval(countdown);
+      isRunning = false;
+      isStudying = true;
+      secondsLeft = 0;
+
+      const studyMins = parseInt(document.getElementById("study-input").value) || 45;
+      document.getElementById("timer-display").textContent = formatTime(studyMins * 60);
+      document.getElementById("mode-label").textContent = "study session 📚";
+      document.getElementById("start-btn").disabled = false;
+      document.getElementById("pause-btn").disabled = true;
+      document.getElementById("study-input").disabled = false;
+      document.getElementById("break-input").disabled = false;
+    }
+
+    // update the display when user changes the study time input
+    document.getElementById("study-input").addEventListener("input", () => {
+      if (!isRunning && isStudying) {
+        const mins = parseInt(document.getElementById("study-input").value) || 0;
+        document.getElementById("timer-display").textContent = formatTime(mins * 60);
+      }
+    });
+
+    // TO DO LIST
+    function addTask() {
+      const input = document.getElementById("todo-input");
+      const text = input.value.trim();
+      if (!text) return; // don't add empty tasks
+
+      const li = document.createElement("li");
+
+      // checkbox
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.addEventListener("change", () => {
+        li.classList.toggle("done", checkbox.checked);
+      });
+
+      // task text
+      const span = document.createElement("span");
+      span.textContent = text;
+
+      // delete button
+      const del = document.createElement("button");
+      del.textContent = "×";
+      del.addEventListener("click", () => li.remove());
+
+      li.appendChild(checkbox);
+      li.appendChild(span);
+      li.appendChild(del);
+      document.getElementById("todo-list").appendChild(li);
+
+      // clear the input
+      input.value = "";
+      input.focus();
+    }
+
+    // let user press Enter to add a task
+    document.getElementById("todo-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") addTask();
+    });
+  </script>
+
+</body>
+</html>
